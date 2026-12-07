@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isRedisRateLimitEnabled } from "@/lib/rateLimit";
 
 export async function GET() {
   const engine = process.env.GEMINI_API_KEY?.trim()
@@ -13,6 +14,8 @@ export async function GET() {
     {
       status: "ok",
       engine,
+      rateLimiter: isRedisRateLimitEnabled() ? "upstash-redis" : "memory",
+      emailDelivery: process.env.RESEND_API_KEY?.trim() ? "resend" : "mailto",
       timestamp: new Date().toISOString(),
     },
     {

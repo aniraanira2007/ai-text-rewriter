@@ -60,11 +60,21 @@ interface HistoryEntry {
 const HISTORY_STORAGE_KEY = "ai_text_rewriter_history_v1";
 const MAX_HISTORY_ITEMS = 6;
 
-export function RewriterApp() {
+interface RewriterAppProps {
+  defaultMode?: RewriteModeId;
+  title?: string;
+  subtitle?: string;
+}
+
+export function RewriterApp({
+  defaultMode = "standard",
+  title = "AI Text Rewriter",
+  subtitle = "Rewrite any text instantly using AI.",
+}: RewriterAppProps = {}) {
   const [inputText, setInputText] = useState("");
   const [lastSubmittedText, setLastSubmittedText] = useState("");
   const [outputText, setOutputText] = useState("");
-  const [mode, setMode] = useState<RewriteModeId>("standard");
+  const [mode, setMode] = useState<RewriteModeId>(defaultMode);
   const [variation, setVariation] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -438,10 +448,10 @@ export function RewriterApp() {
           {/* Compact Hero Header */}
           <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-              AI Text Rewriter
+              {title}
             </h1>
             <p className="mt-3 text-base sm:text-lg text-slate-600">
-              Rewrite any text instantly using AI.
+              {subtitle}
             </p>
           </div>
 

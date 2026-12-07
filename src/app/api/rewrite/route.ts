@@ -215,7 +215,7 @@ export async function GET(request: NextRequest) {
   const provider = getActiveProvider();
   const isPro = isProRequest(request);
   const ip = getClientIp(request);
-  const usage = getUsageStatus(ip);
+  const usage = await getUsageStatus(ip);
 
   return NextResponse.json(
     {
@@ -291,7 +291,7 @@ export async function POST(request: NextRequest) {
         remainingToday: null,
       };
     } else {
-      const usage = checkAndIncrementUsage(ip);
+      const usage = await checkAndIncrementUsage(ip);
       if (!usage.allowed) {
         return NextResponse.json(
           {

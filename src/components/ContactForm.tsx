@@ -1,18 +1,53 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Mail, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 
 export function ContactForm({ contactEmail }: { contactEmail: string }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [website, setWebsite] = useState(""); // honeypot
+  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [deliveryState, setDeliveryState] = useState<
+    "idle" | "sent" | "mailto"
+  >("idle");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!message.trim()) return;
-    setSubmitted(true);
+    if (!name.trim() || !email.trim() || !message.trim()) return;
+
+    setIsSending(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          website,
+        }),
+      });
+      const data = (await res.json()) as {
+        delivered?: boolean;
+        error?: string;
+      };
+
+      if (!res.ok) {
+        setError(data.error || "Could not submit your message.");
+        return;
+      }
+
+      setDeliveryState(data.delivered ? "sent" : "mailto");
+    } catch {
+      setDeliveryState("mailto");
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
@@ -43,34 +78,39 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
       </div>
 
       <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
-        {submitted ? (
+        {deliveryState !== "idle" ? (
           <div className="text-center py-6">
             <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
               <CheckCircle2 className="h-6 w-6" />
             </div>
             <h2 className="mt-4 text-xl font-bold text-slate-900">
-              Message prepared!
+              {deliveryState === "sent"
+                ? "Message sent!"
+                : "Message ready to send!"}
             </h2>
             <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto">
-              Thanks{name ? `, ${name}` : ""}. Click below to send this directly
-              via your email client.
+              {deliveryState === "sent"
+                ? `Thanks${name ? `, ${name}` : ""}. Your message has been delivered and we will reply to ${email} soon.`
+                : `Thanks${name ? `, ${name}` : ""}. Click below to open your email app with your message pre-filled.`}
             </p>
             <div className="mt-6 flex items-center justify-center gap-3">
-              <a
-                href={`mailto:${contactEmail}?subject=${encodeURIComponent(
-                  `Message from ${name || "AI Text Rewriter Visitor"}`
-                )}&body=${encodeURIComponent(
-                  `${message}\n\nReply to: ${email || "N/A"}`
-                )}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors"
-              >
-                <Send className="h-4 w-4" />
-                Send via Email
-              </a>
+              {deliveryState === "mailto" && (
+                <a
+                  href={`mailto:${contactEmail}?subject=${encodeURIComponent(
+                    `Message from ${name || "AI Text Rewriter Visitor"}`
+                  )}&body=${encodeURIComponent(
+                    `${message}\n\nReply to: ${email || "N/A"}`
+                  )}`}
+                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors"
+                >
+                  <Send className="h-4 w-4" />
+                  Send via Email
+                </a>
+              )}
               <button
                 type="button"
                 onClick={() => {
-                  setSubmitted(false);
+                  setDeliveryState("idle");
                   setMessage("");
                 }}
                 className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
@@ -81,6 +121,18 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Hidden anti-spam honeypot */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              className="hidden"
+              aria-hidden="true"
+            />
+
             <div>
               <label
                 htmlFor="contact-name"
@@ -135,12 +187,29 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
               />
             </div>
 
+            {error && (
+              <div className="flex items-center gap-2 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700">
+                <AlertCircle className="h-4 w-4 shrink-0" />
+                <span>{error}</span>
+              </div>
+            )}
+
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors cursor-pointer"
+              disabled={isSending}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 transition-colors cursor-pointer"
             >
-              <Send className="h-4 w-4" />
-              Send Message
+              {isSending ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send className="h-4 w-4" />
+                  Send Message
+                </>
+              )}
             </button>
           </form>
         )}

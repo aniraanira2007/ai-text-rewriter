@@ -4,32 +4,33 @@ A production-ready, zero-login **AI Text Rewriter** built with **Next.js (App Ro
 
 ## What’s Included
 
-- **Instant Dual-Pane Rewriter**: Paste text, pick from 6 modes (`Standard`, `Fix Grammar`, `Formal`, `Casual`, `Shorten`, `Expand`), press `Ctrl + Enter` or click **Rewrite**, and copy or download the result.
-- **Real-World UX Polish**: Word-level diff highlighting, **Use output as input** swap button, browser-only recent rewrite history (`localStorage`), and instant example chips.
+- **5 SEO-Targeted Writing Tool Pages**:
+  - `/` — **AI Text Rewriter** (`Standard` mode)
+  - `/paraphrase-tool` — **AI Paraphrase Tool** (`Standard` mode)
+  - `/grammar-fixer` — **AI Grammar Fixer** (`Fix Grammar` mode)
+  - `/essay-rewriter` — **AI Essay Rewriter** (`Formal` mode)
+  - `/article-rewriter` — **AI Article Rewriter** (`Standard` mode)
+- **Fast Dual-Pane Editor**: 6 modes (`Standard`, `Fix Grammar`, `Formal`, `Casual`, `Shorten`, `Expand`), `Ctrl + Enter` shortcut, Unicode-aware word diff highlighting, swap output-to-input, copy/download `.txt`, and browser-only recent history.
 - **Flexible AI Backend (`/api/rewrite`)**:
   - **Google Gemini** (`GEMINI_API_KEY`, default `gemini-2.5-flash`)
   - **OpenAI / Groq / OpenRouter** (`OPENAI_API_KEY` + optional `OPENAI_BASE_URL`)
+  - **Local Ollama** (`OLLAMA_BASE_URL` + `OLLAMA_MODEL`)
   - **Built-in Demo Engine** fallback when no key is set yet
-  - Built-in daily per-IP rate limiting, 25s upstream timeouts, `maxDuration = 30s`, and `/api/health` uptime endpoint
-- **Production SEO & AdSense Readiness**:
-  - Dynamic favicon (`/icon`), Apple Touch Icon (`/apple-icon`), 1200×630 social share preview (`/opengraph-image`), and PWA `manifest.webmanifest`
-  - Automatic `/robots.txt`, `/sitemap.xml`, and `/ads.txt`
-  - Complete trust pages required for AdSense approval: `/about`, `/contact`, `/privacy`, `/terms`, plus custom `404` and Error pages
-  - Security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`)
-  - Drop-in Google AdSense (`NEXT_PUBLIC_ADSENSE_CLIENT_ID`), Google Analytics 4 (`NEXT_PUBLIC_GA_MEASUREMENT_ID`), Cookie Notice, and Stripe/Lemon Squeezy Pro checkout (`NEXT_PUBLIC_PRO_CHECKOUT_URL`)
+  - Hybrid daily rate limiter: automatically uses **Upstash Redis** (`UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`) when configured, or in-memory fallback for zero-config launch.
+- **Monetization Ready**:
+  - **Paid Pro Subscriptions (`/api/pro`)**: Supports **Lemon Squeezy License API** or **Stripe/Gumroad access keys** (`PRO_ACCESS_KEYS`) with signed `HttpOnly` cookies unlocking unlimited rewrites, 25,000 characters, and an ad-free UI.
+  - **Google AdSense**: Top & bottom ad slots (`NEXT_PUBLIC_ADSENSE_CLIENT_ID`, `NEXT_PUBLIC_ADSENSE_SLOT_TOP`, `NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM`), automatic `/ads.txt`, and GDPR Cookie Notice.
+- **Trust, SEO & Ops**:
+  - `/about`, `/contact` (with `/api/contact` + optional Resend email delivery + honeypot anti-spam), `/privacy`, `/terms`, custom `404` & `error` pages
+  - Dynamic `/icon`, `/apple-icon`, `/opengraph-image`, `/manifest.webmanifest`, `/robots.txt`, `/sitemap.xml`, `/api/health`
+  - Production HTTP security headers + `vercel.json` + `netlify.toml`
 
-## Launch Checklist
+## Deploy Live Today (Vercel — 5 Minutes)
 
-1. **Add an AI API key** in `.env.local` (for local testing) and in your hosting dashboard:
-   - Recommended: Create a free/low-cost key at [Google AI Studio](https://aistudio.google.com/apikey) and set `GEMINI_API_KEY=...`
-   - Or use OpenAI (`OPENAI_API_KEY=...`)
-2. **Push to GitHub & Deploy**:
-   - **Vercel (recommended)**: Import repo at [vercel.com](https://vercel.com), add env vars from `.env.example`, and click **Deploy**. (`vercel.json` is preconfigured.)
-   - **Netlify**: Import repo at [netlify.com](https://netlify.com). (`netlify.toml` is preconfigured.)
-3. **Connect Your Domain & Submit Sitemap**:
-   - Set `NEXT_PUBLIC_SITE_URL=https://yourdomain.com`
-   - Submit `https://yourdomain.com/sitemap.xml` in Google Search Console
-4. **Turn On Monetization**:
-   - **Google AdSense**: Set `NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXX` (automatically activates ad slots, `/ads.txt`, and the cookie notice)
-   - **Pro Subscriptions**: Create a Stripe Payment Link or Lemon Squeezy checkout URL and set `NEXT_PUBLIC_PRO_CHECKOUT_URL`
-   - **Analytics**: Set `NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX`
+1. Go to [vercel.com/new](https://vercel.com/new) and import this GitHub repository.
+2. Add your Environment Variables (see `.env.example`):
+   - **Required for Live AI**: `GEMINI_API_KEY` (get one at [Google AI Studio](https://aistudio.google.com/apikey)) or `OPENAI_API_KEY`
+   - **Recommended**: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CREATOR_NAME`, `NEXT_PUBLIC_CONTACT_EMAIL`
+   - **Optional Scale & Monetization**: `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`, `NEXT_PUBLIC_PRO_CHECKOUT_URL` + `LEMONSQUEEZY_ENABLED=true`, `NEXT_PUBLIC_ADSENSE_CLIENT_ID` + slot IDs, `RESEND_API_KEY`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`
+3. Click **Deploy**.
+4. Submit `https://your-domain.com/sitemap.xml` in Google Search Console.

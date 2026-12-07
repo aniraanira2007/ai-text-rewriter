@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer className="mt-auto border-t border-slate-200 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <Link
               href="/"
@@ -20,53 +20,84 @@ export function Footer() {
               </span>
               <span>AI Text Rewriter</span>
             </Link>
-            <p className="mt-2 text-sm text-slate-500 max-w-sm">
+            <p className="mt-2.5 text-sm text-slate-500 max-w-xs leading-relaxed">
               Rewrite, paraphrase, and polish any text in seconds — fast, clean,
               and free with no login required.
             </p>
           </div>
 
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600"
-          >
-            <Link
-              href="/#how-it-works"
-              className="hover:text-indigo-600 transition-colors"
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+              Free AI Tools
+            </p>
+            <nav
+              aria-label="Tools navigation"
+              className="flex flex-col gap-2 text-sm text-slate-600"
             >
-              How it works
-            </Link>
-            <Link
-              href="/#faq"
-              className="hover:text-indigo-600 transition-colors"
+              <Link href="/" className="hover:text-indigo-600 transition-colors">
+                AI Text Rewriter
+              </Link>
+              <Link
+                href="/paraphrase-tool"
+                className="hover:text-indigo-600 transition-colors"
+              >
+                AI Paraphrase Tool
+              </Link>
+              <Link
+                href="/grammar-fixer"
+                className="hover:text-indigo-600 transition-colors"
+              >
+                AI Grammar Fixer
+              </Link>
+              <Link
+                href="/essay-rewriter"
+                className="hover:text-indigo-600 transition-colors"
+              >
+                AI Essay Rewriter
+              </Link>
+              <Link
+                href="/article-rewriter"
+                className="hover:text-indigo-600 transition-colors"
+              >
+                AI Article Rewriter
+              </Link>
+            </nav>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+              Company & Legal
+            </p>
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-col gap-2 text-sm text-slate-600"
             >
-              FAQ
-            </Link>
-            <Link
-              href="/about"
-              className="hover:text-indigo-600 transition-colors"
-            >
-              About
-            </Link>
-            <Link
-              href="/contact"
-              className="hover:text-indigo-600 transition-colors"
-            >
-              Contact
-            </Link>
-            <Link
-              href="/privacy"
-              className="hover:text-indigo-600 transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="hover:text-indigo-600 transition-colors"
-            >
-              Terms of Service
-            </Link>
-          </nav>
+              <Link
+                href="/about"
+                className="hover:text-indigo-600 transition-colors"
+              >
+                About
+              </Link>
+              <Link
+                href="/contact"
+                className="hover:text-indigo-600 transition-colors"
+              >
+                Contact
+              </Link>
+              <Link
+                href="/privacy"
+                className="hover:text-indigo-600 transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                className="hover:text-indigo-600 transition-colors"
+              >
+                Terms of Service
+              </Link>
+            </nav>
+          </div>
         </div>
 
         <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
