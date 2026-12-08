@@ -498,7 +498,7 @@ export function RewriterApp({
             <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
               {/* Left Pane: Input */}
               <div className="flex flex-col">
-                <div className="flex items-center justify-between px-4 sm:px-5 py-2.5 border-b border-slate-100 bg-white">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 border-b border-slate-100 bg-white">
                   <label
                     htmlFor="source-text"
                     className="text-xs font-semibold uppercase tracking-wider text-slate-500"
@@ -585,12 +585,12 @@ export function RewriterApp({
 
               {/* Right Pane: Output */}
               <div className="flex flex-col bg-slate-50/35">
-                <div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-2.5 border-b border-slate-100 bg-white/70">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 border-b border-slate-100 bg-white/70">
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Rewritten Text
                   </span>
 
-                  <div className="flex items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-1">
                     {outputText && (
                       <>
                         <button
