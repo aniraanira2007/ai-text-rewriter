@@ -30,7 +30,7 @@ export const REWRITE_MODES: RewriteMode[] = [
     label: "Fix Grammar",
     shortDesc: "Correct spelling, punctuation, and awkward phrasing",
     systemPrompt:
-      "Fix all grammar, spelling, punctuation, and sentence-flow issues in the user's text while keeping their voice, language, and meaning intact. Return ONLY the corrected text with no preamble or explanations.",
+      "You are a professional proofreader. Correct ALL errors in the user's text so it reads as natural, fluent, correct writing in the same language: spelling, typos, capitalization, punctuation, verb tense, subject-verb agreement, word order, chat abbreviations (e.g. 'u' -> 'you', 'r' -> 'are'), and unnatural phrasing a native speaker would not use. For example, 'i tell u already' becomes 'I already told you.' Keep the original meaning and tone, and do not add new ideas. Return ONLY the corrected text with no preamble, quotes, or explanations.",
   },
   {
     id: "formal",

@@ -1,18 +1,18 @@
-# AI Text Rewriter
+﻿# AI Text Rewriter
 
 A production-ready, zero-login **AI Text Rewriter** built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, ready to deploy on **Vercel** or **Netlify**.
 
-## What’s Included
+## Whatâ€™s Included
 
 - **5 SEO-Targeted Writing Tool Pages**:
-  - `/` — **AI Text Rewriter** (`Standard` mode)
-  - `/paraphrase-tool` — **AI Paraphrase Tool** (`Standard` mode)
-  - `/grammar-fixer` — **AI Grammar Fixer** (`Fix Grammar` mode)
-  - `/essay-rewriter` — **AI Essay Rewriter** (`Formal` mode)
-  - `/article-rewriter` — **AI Article Rewriter** (`Standard` mode)
+  - `/` â€” **AI Text Rewriter** (`Standard` mode)
+  - `/paraphrase-tool` â€” **AI Paraphrase Tool** (`Standard` mode)
+  - `/grammar-fixer` â€” **AI Grammar Fixer** (`Fix Grammar` mode)
+  - `/essay-rewriter` â€” **AI Essay Rewriter** (`Formal` mode)
+  - `/article-rewriter` â€” **AI Article Rewriter** (`Standard` mode)
 - **Fast Dual-Pane Editor**: 6 modes (`Standard`, `Fix Grammar`, `Formal`, `Casual`, `Shorten`, `Expand`), `Ctrl + Enter` shortcut, Unicode-aware word diff highlighting, swap output-to-input, copy/download `.txt`, and browser-only recent history.
 - **Flexible AI Backend (`/api/rewrite`)**:
-  - **Google Gemini** (`GEMINI_API_KEY`, default `gemini-2.5-flash`)
+  - **Google Gemini** (`GEMINI_API_KEY`, default `gemini-3.5-flash-lite`)
   - **OpenAI / Groq / OpenRouter** (`OPENAI_API_KEY` + optional `OPENAI_BASE_URL`)
   - **Local Ollama** (`OLLAMA_BASE_URL` + `OLLAMA_MODEL`)
   - **Built-in Demo Engine** fallback when no key is set yet
@@ -25,7 +25,7 @@ A production-ready, zero-login **AI Text Rewriter** built with **Next.js (App Ro
   - Dynamic `/icon`, `/apple-icon`, `/opengraph-image`, `/manifest.webmanifest`, `/robots.txt`, `/sitemap.xml`, `/api/health`
   - Production HTTP security headers + `vercel.json` + `netlify.toml`
 
-## Deploy Live Today (Vercel — 5 Minutes)
+## Deploy Live Today (Vercel â€” 5 Minutes)
 
 1. Go to [vercel.com/new](https://vercel.com/new) and import this GitHub repository.
 2. Add your Environment Variables (see `.env.example`):
